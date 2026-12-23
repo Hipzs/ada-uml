@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>UML de @@TITRE@@</title>
+<meta name="claude:search" content="Diagrammes de classes UML générés à partir du code Ada de @@TITRE@@. On parcourt les classes abstraites et leurs sous-classes, les types de chaque paquetage, les dépendances entre paquetages et un catalogue de tous les types. Explorateur de code en noir et blanc, classes abstraites en vert menthe.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0b);--ink:light-dark(#000,#f4f4f4);--dim:light-dark(#555,#b0b0b0);--line:light-dark(#c9c9c9,#3a3a3a);--soft:light-dark(#f3f3f3,#1b1b1b);--mint:#b8f5d0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column;overflow:hidden}
+h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;line-height:1.1;margin:0}
+header{background:var(--mint);color:#000;padding:16px 20px 0}
+.top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(24px,3.4vw,38px);font-weight:700}
+.top p:empty{display:none}.top p{margin:4px 0 0;font-size:15px}
+nav{display:flex;gap:4px;overflow-x:auto;margin-top:12px}
+nav button{flex:none;background:none;color:#000;border:0;border-radius:0;padding:0 14px}
+nav button[aria-pressed=true]{background:var(--bg);color:var(--ink);font-weight:600}
+button,input,select,summary{font:inherit;min-height:44px}
+button{cursor:pointer;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:0 12px}
+button:hover{text-decoration:underline}
+:focus-visible{outline:3px solid #0a7d45;outline-offset:-3px}
+input[type=search]{width:min(320px,100%);border:1px solid #000;border-radius:4px;padding:0 12px;background:#fff;color:#000}
+main{flex:1;min-height:0;display:grid;grid-template-columns:270px minmax(0,1fr)}
+main.sel{grid-template-columns:270px minmax(0,1fr) 380px}
+#list{overflow:auto;border-right:1px solid var(--line);padding:12px 0}
+#list h2{font-size:15px;padding:12px 16px 6px}
+#list button{display:flex;justify-content:space-between;gap:8px;width:100%;border:0;border-radius:0;text-align:left;padding:9px 16px;font-size:15px;line-height:1.3;align-items:center}
+#list button span:first-child{overflow-wrap:anywhere}
+#list small{color:var(--dim);font-size:13px;flex:none}
+#list button[aria-current=true]{background:var(--mint);color:#000;font-weight:600}
+#list button[aria-current=true] small{color:#000}
+#list .sub{min-height:34px;padding-block:4px;font-size:14px}
+#stage{display:flex;flex-direction:column;min-height:0;position:relative}
+#bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);font-size:15px}
+#bar strong{flex:1 1 180px;overflow-wrap:anywhere;font-weight:600}
+#bar details{position:relative}
+#bar summary{display:flex;align-items:center;padding:0 12px;border:1px solid var(--line);border-radius:4px;cursor:pointer;list-style:none}
+#opts{position:absolute;right:0;top:48px;z-index:3;background:var(--bg);border:1px solid var(--ink);border-radius:4px;padding:8px 14px;width:270px;max-height:60vh;overflow:auto}
+#opts label{display:flex;gap:10px;align-items:center;min-height:36px}
+#opts input{min-height:0;width:18px;height:18px;accent-color:#0a7d45}
+#opts hr{border:0;border-top:1px solid var(--line)}
+#draw{flex:1;min-height:0;width:100%;touch-action:none;cursor:grab;display:block}
+#draw:active{cursor:grabbing}
+#note{padding:8px 12px;font-size:15px;background:var(--soft)}
+#table{flex:1;overflow:auto;padding:0 16px 24px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;position:sticky;top:0;background:var(--bg);padding:12px 8px;border-bottom:2px solid var(--ink)}
+td{padding:4px 8px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.lnk{border:0;padding:0;background:none;text-align:left;text-decoration:underline;text-underline-offset:3px;min-height:32px;overflow-wrap:anywhere}
+.abs{background:var(--mint);color:#000;padding:1px 6px;border-radius:3px}
+#info{overflow:auto;border-left:1px solid var(--line);padding:16px 20px 32px;background:var(--bg)}
+#info h2{font-size:24px;overflow-wrap:anywhere}
+#info h3{font-size:16px;margin:22px 0 6px}
+#info p{margin:8px 0}
+#info ul{list-style:none;margin:0;padding:0}
+#info li{padding:3px 0;font-size:15px;overflow-wrap:anywhere}
+#info li code{font-size:13px}
+#info .head{display:flex;gap:12px;justify-content:space-between;align-items:start}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.dim{color:var(--dim);font-size:14px}
+a{color:inherit;text-underline-offset:3px}
+code,pre{font-family:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace}
+pre{background:var(--soft);padding:12px;overflow-x:auto;font-size:13px;line-height:1.45;margin:0}
+@media(max-width:1100px){main.sel{grid-template-columns:230px minmax(0,1fr)}main{grid-template-columns:230px minmax(0,1fr)}#info{position:fixed;inset:auto 0 0 0;height:52%;border:0;border-top:3px solid var(--ink);z-index:5}}
+@media(max-width:620px){main,main.sel{grid-template-columns:minmax(0,1fr);grid-template-rows:27% minmax(0,1fr)}main.wide{grid-template-rows:minmax(0,1fr)}#list{border:0;border-bottom:1px solid var(--line)}table{font-size:14px}.path{display:none}#bar strong{flex-basis:100%}#opts{right:auto;left:0}}
+@media(min-width:621px){td:nth-child(2){white-space:nowrap}}
+</style>
+<style id="umlcss">
+.n{cursor:pointer}
+.n .box{fill:var(--bg);stroke:var(--ink);stroke-width:1.2}
+.n .hd{fill:var(--soft)}
+.n.a .hd{fill:var(--mint)}
+.n.a .hd~.t,.n.a .hd~.st{fill:#000}
+.n .sep{stroke:var(--ink);stroke-width:1.2}
+.n.x .box{stroke-dasharray:5 4}
+.n.on .box{stroke-width:4}
+.n text{fill:var(--ink);font:12px ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace}
+.n .t{font:600 15px Inter,system-ui,-apple-system,"Segoe UI",sans-serif;text-anchor:middle}
+.n .st{font:13px Inter,system-ui,-apple-system,"Segoe UI",sans-serif;text-anchor:middle}
+.n .i{font-style:italic}
+.n .pk{fill:var(--dim);font-size:12px;text-anchor:middle}
+.e path{fill:none;stroke:var(--ink);stroke-width:1.2}
+.e.dash path{stroke-dasharray:6 4}
+.e text{fill:var(--ink);font:12px Inter,system-ui,-apple-system,"Segoe UI",sans-serif;text-anchor:middle;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.e.on path{stroke-width:3}
+.m0{fill:var(--bg);stroke:var(--ink)}
+.m1{fill:var(--ink);stroke:var(--ink)}
+.m2{fill:none;stroke:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><div><h1>@@TITRE@@</h1><p id="sum"></p><p id="org"></p></div>
+  <input type="search" id="q" placeholder="Chercher un type" aria-label="Chercher un type"></div>
+  <nav aria-label="Vues">
+    <button data-v="hierarchie">Classes abstraites</button>
+    <button data-v="types">Types par paquetage</button>
+    <button data-v="paquetages">Paquetages</button>
+    <button data-v="catalogue">Tous les types</button>
+  </nav>
+</header>
+<main id="main">
+  <div id="list"></div>
+  <section id="stage">
+    <div id="bar"><strong id="cap"></strong>
+      <button id="zo" aria-label="Dézoomer">−</button><button id="zi" aria-label="Zoomer">+</button><button id="fit">Ajuster</button>
+      <button id="copy">Copier le SVG</button>
+      <details id="optd"><summary>Affichage</summary><div id="opts"></div></details></div>
+    <div id="note" hidden></div>
+    <svg id="draw" role="group" aria-label="Diagramme UML"><defs id="defs">
+      <marker id="tri" viewBox="0 0 14 14" refX="1" refY="7" markerWidth="14" markerHeight="14" orient="auto" markerUnits="userSpaceOnUse"><path class="m0" d="M1 7L13 1V13Z"/></marker>
+      <marker id="dia" viewBox="0 0 18 10" refX="1" refY="5" markerWidth="18" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path class="m1" d="M1 5L9 1L17 5L9 9Z"/></marker>
+      <marker id="arr" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path class="m2" d="M1 1L11 6L1 11"/></marker>
+      <marker id="arb" viewBox="0 0 12 12" refX="1" refY="6" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path class="m2" d="M11 1L1 6L11 11"/></marker>
+    </defs><g id="g"></g></svg>
+    <div id="table" hidden></div>
+  </section>
+  <aside id="info" hidden aria-label="Détail"></aside>
+</main>
+<script>
+@@DAGRE@@
+</script>
+<script type="application/json" id="data">@@DONNEES@@</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = id => document.getElementById(id);
+const h = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const pl = (n, w, p = w + 's') => `${n.toLocaleString('fr')} ${n > 1 ? p : w}`;
+const LIMIT = 220;                                  // au-delà, un diagramme n'est plus lisible
+
+const STEREO = {tagged: 'tagged', interface: 'interface', enum: 'enumeration', derived: 'new'};
+const NATURE = {tagged: 'Classe (tagged)', interface: 'Interface', record: 'Enregistrement', private: 'Type privé', incomplete: 'Type incomplet',
+  enum: 'Énumération', integer: 'Entier', modular: 'Entier modulaire', float: 'Flottant', fixed: 'Virgule fixe', array: 'Tableau',
+  access: 'Accès (pointeur)', subtype: 'Sous-type', derived: 'Type dérivé', task: 'Tâche', protected: 'Objet protégé'};
+const GROUPS = [['Classes et interfaces', ['tagged', 'interface']], ['Enregistrements et privés', ['record', 'private', 'incomplete']],
+  ['Énumérations', ['enum']], ['Types numériques', ['integer', 'modular', 'float', 'fixed']], ['Tableaux', ['array']],
+  ['Accès (pointeurs)', ['access']], ['Sous-types et dérivés', ['subtype', 'derived']], ['Tâches et objets protégés', ['task', 'protected']]];
+const nature = t => t.x ? 'Type externe au projet' : t.k === 'tagged' && t.abs ? 'Classe abstraite' : NATURE[t.k];
+const REL = {inherit: ['hérite de', 'classe mère de'], realize: ['réalise', 'réalisée par'], derive: ['dérive de', 'dérivé en'],
+  subtype: ['sous-type de', 'restreint par'], compose: ['contient', 'contenu dans'], assoc: ['pointe vers', 'pointé par'], use: ['utilise', 'utilisé par']};
+
+// ---- index
+const T = new Map(D.types.map(t => [t.id, t]));
+D.ext.forEach(x => T.set(x.id, {id: x.id, n: x.name, p: '', k: 'tagged', x: true, at: [], op: [], lit: []}));
+const out = new Map(), inn = new Map();
+const push = (m, k, v) => m.has(k) ? m.get(k).push(v) : m.set(k, [v]);
+D.edges.forEach(e => { push(out, e.s, e); push(inn, e.t, e); });
+const isa = e => e.k === 'inherit' || e.k === 'realize';
+const parents = id => (out.get(id) || []).filter(isa).map(e => e.t);
+const kids = id => (inn.get(id) || []).filter(isa).map(e => e.s);
+const closure = (id, f) => { const seen = new Set(), st = [id]; while (st.length) for (const k of f(st.pop())) if (!seen.has(k)) { seen.add(k); st.push(k); } return seen; };
+const P = new Map(D.pkgs.map(p => [p.name.toLowerCase(), p]));
+for (const t of D.types) {                          // paquetage englobant, même pour un type local à un sous-programme
+  let s = t.p;
+  while (s && !P.has(s.toLowerCase())) s = s.includes('.') ? s.slice(0, s.lastIndexOf('.')) : '';
+  t.pk = s ? P.get(s.toLowerCase()).name : t.p || '(hors paquetage)';
+}
+const byPk = new Map(); D.types.forEach(t => push(byPk, t.pk, t));
+const hier = D.types.filter(t => t.k === 'tagged' || t.k === 'interface');
+const size = new Map(); [...hier, ...D.ext].forEach(t => size.set(t.id, closure(t.id, kids).size));
+const bySize = (a, b) => size.get(b.id) - size.get(a.id) || a.n.localeCompare(b.n);
+const absRoots = hier.filter(t => t.abs && ![...closure(t.id, parents)].some(p => T.get(p).abs)).sort(bySize);
+const otherRoots = [...hier, ...D.ext.map(x => T.get(x.id))].filter(t => !t.abs && size.get(t.id) && !parents(t.id).length).sort(bySize);
+
+const S = {view: '', root: (absRoots[0] || otherRoots[0] || {}).id, pk: [...byPk].sort((a, b) => b[1].length - a[1].length)[0]?.[0],
+  pp: '', sel: null, q: '', full: false, at: true, op: true, near: true, priv: true, inst: false, off: new Set()};
+
+const nAbs = D.types.filter(t => t.abs).length;
+$('sum').textContent = `Diagrammes UML du code Ada : ${pl(D.types.length, 'type')}, dont ${pl(nAbs, 'abstrait')}, dans ${pl(D.files, 'fichier')}`;
+
+const repo = /^(https?:\/\/([^{]+?))\/blob\//.exec(D.link);
+if (repo) $('org').innerHTML = `Source : <a href="${h(repo[1])}" target="_blank" rel="noopener">${h(repo[2])}</a>`;
+
+// ---- dessin
+const ctx = document.createElement('canvas').getContext('2d');
+const MONO = '12px ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace', SANS = 'Inter,system-ui,-apple-system,"Segoe UI",sans-serif';
+const width = (s, f) => { ctx.font = f; return ctx.measureText(s).width; };
+const cut = (s, n) => s.length > n ? s.slice(0, n - 1) + '…' : s;
+const sign = v => v === 'public' ? '+' : '-';
+
+function typeNode(id, home) {
+  const t = T.get(id), away = home && t.pk !== home && !t.x, secs = [], max = S.full ? 1e9 : 7;
+  const list = a => { const r = a.slice(0, max); if (a.length > max) r.push({s: `… ${a.length - max} de plus`}); if (r.length) secs.push(r); };
+  if (!away && !t.x) {
+    if (t.lit.length) list(t.lit.map(s => ({s})));
+    if (t.d && !['tagged', 'interface', 'record'].includes(t.k)) list([{s: t.d}]);
+    if (S.at) list(t.at.filter(a => S.priv || a.v === 'public').map(a => ({s: `${sign(a.v)} ${a.n} : ${a.t}`})));
+    if (S.op) list(t.op.filter(o => S.priv || o.v === 'public').map(o => ({s: `${sign(o.v)} ${o.n}${o.s}`, i: o.abs})));
+  }
+  const st = `«${t.x ? 'externe' : t.k === 'tagged' && t.abs ? 'abstract' : STEREO[t.k] || t.k}»`;
+  return {id, st, name: t.n, abs: t.abs, x: t.x || away, sub: t.x ? '' : (!home || away) ? t.pk : '', secs};
+}
+function pkgNode(p) {
+  const n = (byPk.get(p.name) || []).length;
+  const st = p.kind === 'instance' ? `«instance»` : p.kind !== 'package' ? `«${p.kind}»` : p.generic ? '«generic package»' : '«package»';
+  return {id: p.name, st, name: p.name, x: p.kind === 'instance', secs: n ? [[{s: pl(n, 'type')}]] : [], sub: ''};
+}
+function measure(n) {
+  let w = Math.max(width(n.name, `600 15px ${SANS}`), width(n.st, `13px ${SANS}`), width(cut(n.sub, 52), MONO));
+  n.secs.forEach(s => s.forEach(m => { m.c = cut(m.s, S.full ? 90 : 48); w = Math.max(w, width(m.c, MONO)); }));
+  n.width = Math.ceil(w) + 28;
+  n.hd = n.sub ? 60 : 44;
+  n.height = n.hd + n.secs.reduce((a, s) => a + s.length * 17 + 12, 0);
+  return n;
+}
+function drawNode(n) {
+  const c = n.width / 2; let y = n.hd, b = '';
+  for (const s of n.secs) {
+    b += `<line class="sep" x1="0" x2="${n.width}" y1="${y}" y2="${y}"/>`;
+    s.forEach((m, i) => b += `<text x="12" y="${y + 18 + i * 17}"${m.i ? ' class="i"' : ''}>${m.c !== m.s ? `<title>${h(m.s)}</title>` : ''}${h(m.c)}</text>`);
+    y += s.length * 17 + 12;
+  }
+  return `<g class="n${n.abs ? ' a' : ''}${n.x ? ' x' : ''}" data-id="${h(n.id)}" tabindex="0" role="button" aria-label="${h(n.name)}" transform="translate(${n.X},${n.Y})">
+<rect class="box" width="${n.width}" height="${n.height}"/><rect class="hd" x="1" y="1" width="${n.width - 2}" height="${n.hd - 2}"/>
+<text class="st" x="${c}" y="17">${h(n.st)}</text><text class="t${n.abs ? ' i' : ''}" x="${c}" y="35">${h(n.name)}</text>
+${n.sub ? `<text class="pk${n.abs ? ' t2' : ''}" x="${c}" y="52"${n.abs ? ' style="fill:#000"' : ''}>${h(cut(n.sub, 52))}</text>` : ''}${b}</g>`;
+}
+// up : le type cité est dessiné au-dessus ; a / b : marqueurs au départ et à l'arrivée du tracé
+const EDGE = {inherit: {up: 1, a: 'tri'}, realize: {up: 1, a: 'tri', dash: 1}, derive: {up: 1, a: 'arb', dash: 1, st: '«new»'},
+  subtype: {up: 1, a: 'arb', dash: 1, st: '«subtype»'}, compose: {a: 'dia', b: 'arr'}, assoc: {b: 'arr'}, use: {b: 'arr', dash: 1, st: '«use»'},
+  with: {b: 'arr', dash: 1, st: '«with»'}, bind: {b: 'arr', dash: 1, st: '«bind»'}, child: {up: 1, a: 'arb', st: 'enfant de'}};
+let box = {w: 1, h: 1}, view = {x: 0, y: 0, k: 1}, nodes = new Map();
+
+function layout(ns, es) {
+  nodes = new Map(ns.map(n => [n.id, measure(n)]));
+  // Chaque composante connexe est placée seule, puis elles sont rangées par lignes.
+  const adj = new Map(ns.map(n => [n.id, []])); es.forEach(e => { adj.get(e.s).push(e.t); adj.get(e.t).push(e.s); });
+  const seen = new Set(), comps = [], cid = new Map();
+  for (const n of ns) if (!seen.has(n.id)) {
+    const c = [n.id]; seen.add(n.id);
+    for (let i = 0; i < c.length; i++) for (const m of adj.get(c[i])) if (!seen.has(m)) { seen.add(m); c.push(m); }
+    c.forEach(i => cid.set(i, comps.length)); comps.push({ids: c, es: []});
+  }
+  es.forEach(e => comps[cid.get(e.s)].es.push(e));
+  for (const c of comps) {
+    const g = new dagre.graphlib.Graph({multigraph: true});
+    g.setGraph({rankdir: S.view === 'paquetages' ? 'LR' : 'TB', nodesep: 26, ranksep: 54, edgesep: 14, marginx: 0, marginy: 0}); g.setDefaultEdgeLabel(() => ({}));
+    c.ids.forEach(i => g.setNode(i, {width: nodes.get(i).width, height: nodes.get(i).height}));
+    c.es.forEach((e, i) => { const d = EDGE[e.k], names = cut(e.l?.length > 2 ? `${e.l[0]}, … (${e.l.length})` : (e.l || []).join(', '), 34);
+      e.txt = [d.st, names, e.m].filter(Boolean).join(' ');
+      g.setEdge(d.up ? e.t : e.s, d.up ? e.s : e.t, {width: e.txt ? width(e.txt, `12px ${SANS}`) + 8 : 0, height: e.txt ? 16 : 0, labelpos: 'c'}, String(i)); });
+    dagre.layout(g);
+    c.ids.forEach(i => { const p = g.node(i), n = nodes.get(i); n.X = p.x - n.width / 2; n.Y = p.y - n.height / 2; });
+    c.es.forEach((e, i) => { const d = EDGE[e.k], p = g.edge(d.up ? e.t : e.s, d.up ? e.s : e.t, String(i)); e.pts = p.points; e.lx = p.x; e.ly = p.y; });
+    const xs = [], ys = []; c.ids.forEach(i => { const n = nodes.get(i); xs.push(n.X, n.X + n.width); ys.push(n.Y, n.Y + n.height); });
+    c.es.forEach(e => e.pts.forEach(p => { xs.push(p.x); ys.push(p.y); }));
+    c.x = Math.min(...xs); c.y = Math.min(...ys); c.w = Math.max(...xs) - c.x; c.h = Math.max(...ys) - c.y;
+  }
+  comps.sort((a, b) => b.ids.length - a.ids.length || b.h - a.h);
+  const area = comps.reduce((a, c) => a + (c.w + 40) * (c.h + 40), 0), W = Math.max(...comps.map(c => c.w), Math.sqrt(area * 1.7));
+  let x = 0, y = 0, rh = 0, mw = 0;
+  for (const c of comps) {
+    if (x && x + c.w > W) { x = 0; y += rh + 44; rh = 0; }
+    const dx = x - c.x, dy = y - c.y;
+    c.ids.forEach(i => { const n = nodes.get(i); n.X += dx; n.Y += dy; });
+    c.es.forEach(e => { e.pts = e.pts.map(p => ({x: p.x + dx, y: p.y + dy})); e.lx += dx; e.ly += dy; });
+    x += c.w + 44; rh = Math.max(rh, c.h); mw = Math.max(mw, x - 44);
+  }
+  box = {w: mw || 1, h: y + rh || 1};
+}
+function render(ns, es) {
+  if (ns.length) layout(ns, es);
+  $('g').innerHTML = !ns.length ? '' : es.map(e => { const d = EDGE[e.k];
+    return `<g class="e${d.dash ? ' dash' : ''}" data-s="${h(e.s)}" data-t="${h(e.t)}"><path d="M${e.pts.map(p => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join('L')}"${d.a ? ` marker-start="url(#${d.a})"` : ''}${d.b ? ` marker-end="url(#${d.b})"` : ''}/></g>`; }).join('') +
+    ns.map(drawNode).join('') + es.filter(e => e.txt).map(e => `<g class="e"><text x="${e.lx.toFixed(1)}" y="${(e.ly + 4).toFixed(1)}">${h(e.txt)}</text></g>`).join('');
+  mark(); fit();
+}
+const move = () => $('g').setAttribute('transform', `translate(${view.x},${view.y}) scale(${view.k})`);
+function fit(all) {
+  const r = $('draw').getBoundingClientRect(), k = Math.min((r.width - 32) / box.w, (r.height - 32) / box.h, 1.15);
+  view.k = all ? k : Math.max(k, .6);
+  view.x = Math.max((r.width - box.w * view.k) / 2, 16); view.y = Math.max((r.height - box.h * view.k) / 2, 16);
+  const first = nodes.get(S.view === 'hierarchie' ? S.root : S.sel);
+  if (!all && first && k < view.k) center(first.id); else move();
+}
+function center(id) {
+  const n = nodes.get(id), r = $('draw').getBoundingClientRect(); if (!n) return;
+  view.x = r.width / 2 - (n.X + n.width / 2) * view.k; view.y = Math.max(r.height / 3 - (n.Y + n.height / 2) * view.k, 16 - n.Y * view.k); move();
+}
+function zoom(f, cx, cy) {
+  const r = $('draw').getBoundingClientRect(); cx ??= r.width / 2; cy ??= r.height / 2;
+  const k = Math.min(Math.max(view.k * f, .04), 4); view.x = cx - (cx - view.x) * k / view.k; view.y = cy - (cy - view.y) * k / view.k; view.k = k; move();
+}
+function mark() {
+  document.querySelectorAll('#g .n').forEach(n => n.classList.toggle('on', n.dataset.id === S.sel));
+  document.querySelectorAll('#g .e[data-s]').forEach(e => e.classList.toggle('on', !!S.sel && (e.dataset.s === S.sel || e.dataset.t === S.sel)));
+}
+
+// ---- vues
+const KIND_OFF = t => S.off.has(t.k);
+function typeEdges(ids) {
+  const res = new Map();
+  for (const id of ids) for (const e of out.get(id) || []) {
+    let t = e.t, k = e.k, m = e.m;
+    // Un pointeur ou un tableau masqué est traversé : on relie au type qu'il désigne.
+    for (let i = 0; i < 5 && !ids.has(t) && ['access', 'array'].includes(T.get(t).k) && KIND_OFF(T.get(t)); i++) {
+      const nx = (out.get(t) || []).find(x => !x.l.length); if (!nx) break;
+      if (T.get(t).k === 'access') k = 'assoc'; else { m = '*'; if (k !== 'assoc') k = nx.k; }
+      t = nx.t;
+    }
+    if (!ids.has(t)) continue;
+    const key = id + '|' + t + '|' + k, o = res.get(key);
+    if (o) o.l = [...new Set([...o.l, ...e.l])]; else res.set(key, {s: id, t, k, l: [...e.l], m});
+  }
+  return [...res.values()];
+}
+const say = s => { $('note').textContent = s; $('note').hidden = !s; };
+const capped = a => { if (a.length > LIMIT) say(`${a.length} types à dessiner : seuls les ${LIMIT} premiers sont affichés. Réduisez avec « Affichage », ou consultez « Tous les types ».`); return a.slice(0, LIMIT); };
+const item = (id, name, n, cur, cls = '', pad = 0) => `<button data-i="${h(id)}" class="${cls}" ${cur ? 'aria-current="true"' : ''} ${pad ? `style="padding-left:${16 + pad * 14}px"` : ''}><span>${h(name)}</span>${n === '' ? '' : `<small>${n}</small>`}</button>`;
+const tree = (id, d = 1, seen = new Set([id])) => kids(id).filter(k => !seen.has(k)).sort((a, b) => T.get(a).n.localeCompare(T.get(b).n))
+  .map(k => { seen.add(k); return `<button class="sub" data-c="${h(k)}" style="padding-left:${16 + d * 14}px"><span>${T.get(k).abs ? `<i>${h(T.get(k).n)}</i>` : h(T.get(k).n)}</span></button>` + tree(k, d + 1, seen); }).join('');
+
+const VIEWS = {
+  hierarchie() {
+    const li = t => item(t.id, t.n, size.get(t.id), S.root === t.id) + (S.root === t.id ? tree(t.id) : '');
+    $('list').innerHTML = `<h2>Classes abstraites et interfaces</h2>${absRoots.map(li).join('') || '<p style="padding:0 16px">Aucune dans ce code.</p>'}` +
+      (absRoots.length > 1 ? item('*', 'Toutes ensemble', '', S.root === '*') : '') + (otherRoots.length ? `<h2>Autres hiérarchies</h2>${otherRoots.map(li).join('')}` : '');
+    const base = S.root === '*' ? absRoots.map(t => t.id) : S.root ? [S.root] : [], ids = new Set(base);
+    base.forEach(b => closure(b, kids).forEach(k => ids.add(k)));
+    [...ids].forEach(i => parents(i).forEach(p => ids.add(p)));
+    const show = new Set(capped([...ids]));
+    $('cap').textContent = S.root === '*' ? 'Toutes les classes abstraites et leurs sous-classes' : S.root ? `${T.get(S.root).n} : ${size.get(S.root) ? pl(size.get(S.root), 'sous-classe') : 'aucune sous-classe dans ce code'}` : 'Aucune hiérarchie de classes dans ce code';
+    render([...show].map(i => typeNode(i)), typeEdges(show).filter(isa));
+  },
+  types() {
+    $('list').innerHTML = `<h2>Paquetages</h2>` + [...byPk].sort((a, b) => a[0].localeCompare(b[0])).map(([p, l]) => item(p, p, l.length, p === S.pk)).join('');
+    const own = (byPk.get(S.pk) || []).filter(t => !KIND_OFF(t) && (S.priv || t.v === 'public')), ids = new Set(capped(own).map(t => t.id)), n = ids.size;
+    if (S.near) for (const t of own) {
+      for (const e of out.get(t.id) || []) if (!KIND_OFF(T.get(e.t)) && ids.size < LIMIT && T.get(e.t).pk !== S.pk) ids.add(e.t);
+      if (ids.has(t.id)) kids(t.id).forEach(k => ids.size < LIMIT && T.get(k).pk !== S.pk && ids.add(k));
+    }
+    $('cap').textContent = `${S.pk} : ${pl(n, 'type')}` + (ids.size > n ? `, et ${ids.size - n} d’autres paquetages en pointillé` : '');
+    render([...ids].map(i => typeNode(i, S.pk)), typeEdges(ids).filter(e => T.get(e.s).pk === S.pk || T.get(e.t).pk === S.pk));
+  },
+  paquetages() {
+    const all = D.pkgs.filter(p => S.inst || p.kind !== 'instance'), names = new Set(all.map(p => p.name));
+    if (S.pp && !names.has(S.pp)) S.pp = '';
+    const es = D.pedges.filter(e => names.has(e.s) && names.has(e.t));
+    const uses = p => es.filter(e => e.t === p.name && e.k === 'with').length;
+    if (!S.pp && all.length > 40) S.pp = [...all].sort((a, b) => uses(b) - uses(a))[0].name;
+    $('list').innerHTML = `<h2>Paquetages</h2>${item('', 'Tous ensemble', all.length, S.pp === '**' || !S.pp)}` + [...names].sort().map(p => item(p, p, '', p === S.pp)).join('');
+    const one = S.pp && S.pp !== '**', near = one ? es.filter(e => e.s === S.pp || e.t === S.pp) : es;
+    const show = one ? new Set([S.pp, ...near.flatMap(e => [e.s, e.t])]) : names;
+    $('cap').textContent = one ? `${S.pp} et ses voisins directs` : `${pl(all.length, 'paquetage')} et leurs dépendances`;
+    render(all.filter(p => show.has(p.name)).map(pkgNode), near.filter(e => show.has(e.s) && show.has(e.t)).map(e => ({...e, l: e.k === 'with' && e.body ? ['(corps)'] : [], m: ''})));
+  },
+  catalogue() {
+    const q = S.q.toLowerCase(), l = D.types.filter(t => !KIND_OFF(t) && (S.priv || t.v === 'public') && (!q || t.id.toLowerCase().includes(q))).sort((a, b) => a.n.localeCompare(b.n));
+    $('cap').textContent = pl(l.length, 'type') + (q ? ` pour « ${S.q} »` : '') + (l.length > 500 ? ', les 500 premiers sont affichés' : '');
+    $('table').innerHTML = `<table><thead><tr><th>Type</th><th>Nature</th><th>Paquetage</th><th class="path">Fichier</th></tr></thead><tbody>` + l.slice(0, 500).map(t =>
+      `<tr><td>${ln(t.id)}</td><td>${t.abs ? `<span class="abs">${h(nature(t))}</span>` : h(nature(t))}</td><td>${h(t.pk)}</td><td class="path">${h(t.f)}:${t.ln}</td></tr>`).join('') + '</tbody></table>';
+  }
+};
+function show() {
+  const cat = S.view === 'catalogue';
+  document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === S.view));
+  $('list').hidden = cat; $('table').hidden = !cat; $('draw').style.display = cat ? 'none' : '';
+  ['zo', 'zi', 'fit', 'copy'].forEach(i => $(i).hidden = cat);
+  $('main').style.gridTemplateColumns = cat ? (S.sel && innerWidth > 1100 ? 'minmax(0,1fr) 380px' : 'minmax(0,1fr)') : ''; $('main').classList.toggle('wide', cat);
+  const o = (k, t) => `<label><input type="checkbox" id="o-${k}" data-o="${k}" ${S[k] ? 'checked' : ''}>${t}</label>`;
+  $('opts').innerHTML = S.view === 'paquetages' ? o('inst', 'Instances de génériques') :
+    (cat ? '' : o('at', 'Attributs') + o('op', 'Opérations') + o('full', 'Tous les membres')) + o('priv', 'Éléments privés') + (S.view === 'types' ? o('near', 'Types liés d’autres paquetages') : '') +
+    (S.view === 'hierarchie' ? '' : '<hr>' + GROUPS.map(([n, ks], i) => `<label><input type="checkbox" id="k-${i}" data-k="${i}" ${S.off.has(ks[0]) ? '' : 'checked'}>${n}</label>`).join(''));
+  const y = $('list').scrollTop; say(''); VIEWS[S.view](); $('list').scrollTop = y;
+}
+function go(v) { S.view = v; show(); if (location.hash !== '#' + v) location.hash = v; }
+
+// ---- détail
+const ln = (id, txt) => T.has(id) ? `<button class="lnk" data-t="${h(id)}">${h(txt || T.get(id).n)}</button>` : h(txt || id);
+const src = x => { const s = `${h(x.f || x.file)}:${x.ln || x.line}`, u = D.link.replace('{fichier}', x.f || x.file).replace('{ligne}', x.ln || x.line);
+  return /^https?:/.test(u) ? `<a href="${h(u)}" target="_blank" rel="noopener">${s}</a>` : s; };
+const sec = (t, l) => l.length ? `<h3>${t}</h3><ul>${l.map(x => `<li>${x}</li>`).join('')}</ul>` : '';
+function info() {
+  const el = $('info'), t = T.get(S.sel), p = !t && P.get((S.sel || '').toLowerCase());
+  el.hidden = !t && !p; $('main').classList.toggle('sel', !el.hidden); if (el.hidden) return;
+  const head = n => `<div class="head"><h2>${h(n)}</h2><button id="close">Fermer</button></div>`;
+  if (p) {
+    const rel = (f, a, b) => D.pedges.filter(f).map(e => `<button class="lnk" data-p="${h(e[b])}">${h(e[b])}</button>${e.k === 'with' && e.body ? ' <span class="dim">(corps seul)</span>' : ''}`);
+    el.innerHTML = head(p.name) + `<p>${p.kind === 'instance' ? `Instance de ${h(p.of)}` : p.generic ? 'Paquetage générique' : p.kind === 'package' ? 'Paquetage' : 'Programme'}</p><p class="dim">${src(p)}</p>${p.doc ? `<p>${h(p.doc)}</p>` : ''}` +
+      sec('Paramètres génériques', p.formals.map(f => `<code>${h(f)}</code>`)) + sec('Types', (byPk.get(p.name) || []).map(x => ln(x.id))) +
+      sec('Dépend de', rel(e => e.s === p.name && e.k !== 'child', 0, 't')) + sec('Utilisé par', rel(e => e.t === p.name && e.k !== 'child', 0, 's')) + sec('Dépendances externes', p.ext.map(h));
+  } else {
+    const inh = [], seen = new Set(t.op.map(o => o.n.toLowerCase()));
+    for (const a of closure(t.id, parents)) for (const o of T.get(a).op) if (!o.cls && !seen.has(o.n.toLowerCase())) { seen.add(o.n.toLowerCase()); inh.push([o, a]); }
+    const at = a => `<code>${sign(a.v)} ${h(a.n)} : ${h(a.t)}${a.def ? ' := ' + h(a.def) : ''}</code>${a.disc ? ' <span class="dim">discriminant</span>' : ''}${a.w ? `<br><span class="dim">si ${h(a.w)}</span>` : ''}`;
+    const op = o => `<code>${sign(o.v)} ${h(o.n)}${h(o.s)}</code>` + [o.abs && 'abstraite', o.ov && 'redéfinie', o.cls && 'sur toute la classe', o.e && 'entrée'].filter(Boolean).map(x => ` <span class="dim">${x}</span>`).join('');
+    const rels = (es, i, end) => Object.keys(REL).flatMap(k => es.filter(e => e.k === k).map(e => `${REL[k][i]} ${ln(e[end])}${e.l.length ? ` <span class="dim">${h(e.l.join(', '))}</span>` : ''}`));
+    const flags = [t.lim && 'limité', t.opq && 'vue publique privée', t.v === 'private' && 'déclaré en partie privée', t.v === 'body' && 'déclaré dans un corps', t.v === 'local' && 'local à un sous-programme', t.one && 'objet unique'].filter(Boolean);
+    const inTree = !t.x && (t.k === 'tagged' || t.k === 'interface');
+    el.innerHTML = head(t.n) + `<p>${t.abs ? `<span class="abs">${h(nature(t))}</span>` : h(nature(t))}${flags.length ? ', ' + flags.join(', ') : ''}</p>` +
+      (t.x ? '' : `<p class="dim">${h(t.pk)}<br>${src(t)}</p>`) + (t.doc ? `<p>${h(t.doc)}</p>` : '') +
+      (t.x ? '' : `<div class="row">${inTree ? '<button id="toh">Voir sa hiérarchie</button>' : ''}<button id="top">Voir son paquetage</button></div>`) +
+      sec('Relations', [...rels(out.get(t.id) || [], 0, 't'), ...rels(inn.get(t.id) || [], 1, 's')]) + sec('Valeurs', t.lit.map(x => `<code>${h(x)}</code>`)) + sec('Attributs', t.at.map(at)) + sec('Opérations', t.op.map(op)) +
+      sec('Opérations héritées', inh.map(([o, a]) => `<code>${h(o.n)}${h(o.s)}</code>${o.abs ? ' <span class="dim">abstraite</span>' : ''} <span class="dim">de ${h(T.get(a).n)}</span>`)) +
+      (t.src ? `<h3>Déclaration Ada</h3><pre><code>${h(t.src)}</code></pre>` : '');
+  }
+  el.scrollTop = 0;
+}
+function pick(id) { S.sel = id; info(); mark(); if (S.view === 'catalogue') $('main').style.gridTemplateColumns = id && innerWidth > 1100 ? 'minmax(0,1fr) 380px' : 'minmax(0,1fr)'; }
+function rootOf(id) {
+  if (absRoots.some(r => r.id === id) || otherRoots.some(r => r.id === id)) return id;
+  const up = closure(id, parents); return (absRoots.find(r => up.has(r.id)) || otherRoots.find(r => up.has(r.id)) || {id}).id;
+}
+
+// ---- interactions
+document.querySelector('nav').onclick = e => { const v = e.target.dataset.v; if (v) { pick(null); go(v); } };
+$('list').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.c) { pick(b.dataset.c); center(b.dataset.c); return; }
+  const i = b.dataset.i;
+  if (S.view === 'hierarchie') S.root = i; else if (S.view === 'types') S.pk = i; else S.pp = i || '**';
+  pick(null); show();
+};
+$('g').onkeydown = e => { const n = e.target.closest('.n'); if (n && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(n.dataset.id); } };
+$('table').onclick = $('info').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.t) { pick(b.dataset.t); center(b.dataset.t); }
+  else if (b.dataset.p) { pick(b.dataset.p); center(b.dataset.p); }
+  else if (b.id === 'close') pick(null);
+  else if (b.id === 'toh') { S.root = rootOf(S.sel); go('hierarchie'); center(S.sel); }
+  else if (b.id === 'top') { S.pk = T.get(S.sel).pk; S.off.delete(T.get(S.sel).k); go('types'); center(S.sel); }
+};
+$('opts').onchange = e => { const d = e.target.dataset, id = e.target.id;
+  if (d.o) S[d.o] = e.target.checked; else GROUPS[d.k][1].forEach(k => e.target.checked ? S.off.delete(k) : S.off.add(k));
+  show(); $(id)?.focus(); };
+addEventListener('click', e => { if (!e.composedPath().includes($('optd'))) $('optd').open = false; });
+$('q').oninput = e => { S.q = e.target.value.trim(); if (S.view !== 'catalogue') go('catalogue'); else show(); };
+$('zi').onclick = () => zoom(1.3); $('zo').onclick = () => zoom(1 / 1.3); $('fit').onclick = () => fit(true);
+$('copy').onclick = async () => {
+  const light = {bg: '#fff', ink: '#000', dim: '#555', soft: '#f3f3f3', mint: '#b8f5d0'}, css = $('umlcss').textContent.replace(/var\(--(\w+)\)/g, (_, v) => light[v]);
+  const g = $('g').cloneNode(true); g.setAttribute('transform', 'translate(16,16)'); g.querySelectorAll('.on').forEach(x => x.classList.remove('on'));
+  const x = new XMLSerializer(), w = Math.ceil(box.w + 32), hh = Math.ceil(box.h + 32);
+  const s = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${hh}" viewBox="0 0 ${w} ${hh}"><style>${css.replace(/</g, '&lt;')}</style>${x.serializeToString($('defs'))}${x.serializeToString(g)}</svg>`;
+  try { await navigator.clipboard.writeText(s); $('copy').textContent = 'SVG copié'; } catch { $('copy').textContent = 'Copie refusée'; }
+  setTimeout(() => $('copy').textContent = 'Copier le SVG', 1800);
+};
+const pts = new Map(); let moved = 0, hit = null;
+$('draw').addEventListener('wheel', e => { e.preventDefault(); const r = $('draw').getBoundingClientRect(); zoom(Math.exp(-e.deltaY * (e.deltaMode ? .05 : .0016)), e.clientX - r.left, e.clientY - r.top); }, {passive: false});
+$('draw').onpointerdown = e => { pts.set(e.pointerId, e); $('draw').setPointerCapture(e.pointerId); if (pts.size === 1) { moved = 0; hit = e.target.closest('.n'); } };
+$('draw').onpointermove = e => {
+  const o = pts.get(e.pointerId); if (!o) return; const other = [...pts.values()].find(p => p.pointerId !== e.pointerId);
+  if (other) { const r = $('draw').getBoundingClientRect(), d = p => Math.hypot(p.clientX - other.clientX, p.clientY - other.clientY) || 1; moved = 99;
+    zoom(d(e) / d(o), (e.clientX + other.clientX) / 2 - r.left, (e.clientY + other.clientY) / 2 - r.top); }
+  else { view.x += e.clientX - o.clientX; view.y += e.clientY - o.clientY; moved += Math.abs(e.clientX - o.clientX) + Math.abs(e.clientY - o.clientY); move(); }
+  pts.set(e.pointerId, e);
+};
+$('draw').onpointerup = e => { pts.delete(e.pointerId); if (!pts.size && moved < 6) pick(hit ? hit.dataset.id : null); };
+$('draw').onpointercancel = e => pts.delete(e.pointerId);
+const route = () => { const v = location.hash.slice(1); S.view = VIEWS[v] ? v : S.view || 'hierarchie'; show(); };
+addEventListener('hashchange', () => { if (location.hash !== '#' + S.view) route(); });
+route();
+if (D.diags.length) $('sum').textContent += `. ${pl(D.diags.length, 'passage')} du code non analysé${D.diags.length > 1 ? 's' : ''} (liste affichée à la génération)`;
+}
+</script>
+</body>
+</html>
