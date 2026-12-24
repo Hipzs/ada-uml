@@ -14,6 +14,16 @@ Relancer la même commande après une modification du code met la page à jour.
 | `--lien URL` | rend les fichiers cliquables, ex. `https://github.com/org/depot/blob/main/{fichier}#L{ligne}` |
 | `--json FICHIER` | exporte aussi le modèle extrait |
 
+## Lancer un site de test depuis GitHub
+
+1. Une seule fois : **Settings > Pages > Build and deployment > Source : GitHub Actions**.
+   Avec un compte GitHub gratuit, Pages exige que ce dépôt soit public.
+2. **Actions > Site de test > Run workflow**, puis indiquez un dépôt Ada public.
+3. L'adresse du site s'affiche dans l'étape « publier » (`https://hipzs.github.io/ada-uml/`).
+
+Le site est public, même si ce dépôt est privé : n'y mettez pas de code confidentiel.
+Sans Pages, l'étape « publier » échoue, mais la page reste téléchargeable (`page-uml`, en bas de l'exécution).
+
 ## Correspondance Ada -> UML
 
 | Ada | UML |

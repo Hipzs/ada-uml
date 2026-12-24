@@ -1,0 +1,67 @@
+# Onglet Actions > « Site de test » > Run workflow.
+# Le site GitHub Pages est PUBLIC : ne l'utilisez pas pour du code confidentiel.
+name: Site de test
+
+on:
+  workflow_dispatch:
+    inputs:
+      depot:
+        description: Dépôt GitHub public contenant le code Ada (propriétaire/nom)
+        default: AdaCore/gnatcoll-core
+        required: true
+      titre:
+        description: Titre du site (vide = nom du dépôt)
+        default: ""
+      exclure:
+        description: Dossiers à ignorer, séparés par des espaces
+        default: testsuite examples gprproject distrib docs
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+
+jobs:
+  generer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Tests
+        run: python3 -m unittest
+      - name: Générer la page
+        env:
+          DEPOT: ${{ inputs.depot }}
+          TITRE: ${{ inputs.titre }}
+          EXCLURE: ${{ inputs.exclure }}
+        run: |
+          [[ "$DEPOT" =~ ^[A-Za-z0-9-]+/[A-Za-z0-9._-]+$ ]] || { echo "::error::Dépôt attendu sous la forme propriétaire/nom"; exit 1; }
+          export GIT_TERMINAL_PROMPT=0
+          git clone --quiet --depth 1 "https://github.com/$DEPOT" "$RUNNER_TEMP/source"
+          sha=$(git -C "$RUNNER_TEMP/source" rev-parse HEAD)
+          read -ra dossiers <<< "$EXCLURE"
+          options=()
+          for d in "${dossiers[@]}"; do options+=("--exclure=$d"); done
+          mkdir site
+          python3 ada_uml.py "$RUNNER_TEMP/source" "--titre=${TITRE:-${DEPOT#*/}}" "${options[@]}" \
+            --lien "https://github.com/$DEPOT/blob/$sha/{fichier}#L{ligne}" -o site/index.html
+      - uses: actions/upload-artifact@v7
+        with:
+          name: page-uml
+          path: site/index.html
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  publier:
+    needs: generer
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v5
